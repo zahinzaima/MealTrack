@@ -39,7 +39,7 @@ public class AdminDashboardServlet extends HttpServlet {
             return;
         }
 
-        List<Booking> todayBookings = bookingDAO.getTodayBookings();
+        List<Booking> todayBookings = bookingDAO.getTomorrowBookings();
         int totalUsers = userDAO.getAllUsers().size();
         int totalCanteens = canteenDAO.getAllCanteens().size();
         int totalTokens = tokenDAO.getAllTokens().size();

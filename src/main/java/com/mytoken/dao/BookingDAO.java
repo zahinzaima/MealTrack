@@ -100,10 +100,32 @@ public class BookingDAO {
                      "JOIN users u ON b.user_id = u.user_id " +
                      "JOIN tokens t ON b.token_id = t.token_id " +
                      "JOIN canteens c ON t.canteen_id = c.canteen_id " +
-                     "WHERE b.booking_date = CURDATE() AND b.status='ACTIVE'";
+                     "WHERE b.booking_date = DATE(CONVERT_TZ(NOW(), '+00:00', '+06:00')) AND b.status='ACTIVE'";
         try (Connection conn = DBConnection.getConnection();
              Statement st = conn.createStatement();
              ResultSet rs = st.executeQuery(sql)) {
+            while (rs.next()) {
+                bookings.add(mapBooking(rs));
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return bookings;
+    }
+
+
+    public List<Booking> getTomorrowBookings() {
+        List<Booking> bookings = new ArrayList<>();
+        String sql = "SELECT b.*, u.name as user_name, t.token_name, t.category, " +
+                    "c.name as canteen_name FROM bookings b " +
+                    "JOIN users u ON b.user_id = u.user_id " +
+                    "JOIN tokens t ON b.token_id = t.token_id " +
+                    "JOIN canteens c ON t.canteen_id = c.canteen_id " +
+                    "WHERE b.booking_date = DATE(CONVERT_TZ(NOW(), '+00:00', '+06:00')) + INTERVAL 1 DAY " +
+                    "AND b.status='ACTIVE'";
+        try (Connection conn = DBConnection.getConnection();
+            Statement st = conn.createStatement();
+            ResultSet rs = st.executeQuery(sql)) {
             while (rs.next()) {
                 bookings.add(mapBooking(rs));
             }

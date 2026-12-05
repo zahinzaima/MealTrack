@@ -63,7 +63,7 @@ public class BookingServlet extends HttpServlet {
             today.set(Calendar.SECOND, 0);
             today.set(Calendar.MILLISECOND, 0);
 
-            if (bookingDate.before(new Date(today.getTimeInMillis()))) {
+            if (!bookingDate.after(new Date(today.getTimeInMillis()))) {
                 response.sendRedirect(request.getContextPath() +
                     "/employee/dashboard?error=Cannot+book+for+past+dates");
                 return;

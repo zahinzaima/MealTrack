@@ -170,10 +170,14 @@
 function openBookingModal(tokenId, tokenName, price) {
     document.getElementById('modalTokenId').value = tokenId;
     document.getElementById('modalTokenName').value = tokenName + ' - ৳' + price;
-    // Set tomorrow as default date
     let tomorrow = new Date();
     tomorrow.setDate(tomorrow.getDate() + 1);
-    document.getElementById('modalDate').value = tomorrow.toISOString().split('T')[0];
+    let year = tomorrow.getFullYear();
+    let month = String(tomorrow.getMonth() + 1).padStart(2, '0');
+    let day = String(tomorrow.getDate()).padStart(2, '0');
+    let tomorrowStr = year + '-' + month + '-' + day;
+    document.getElementById('modalDate').value = tomorrowStr;
+    document.getElementById('modalDate').min = tomorrowStr;
     document.getElementById('bookingModal').style.display = 'flex';
 }
 function closeModal() {

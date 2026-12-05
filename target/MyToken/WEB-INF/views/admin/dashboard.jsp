@@ -29,7 +29,7 @@
     <div class="stats-grid">
         <div class="stat-card">
             <div class="stat-number">${todayBookingCount}</div>
-            <div class="stat-label">Today's Bookings</div>
+            <div class="stat-label">Tomorrow's Bookings</div>
         </div>
         <div class="stat-card">
             <div class="stat-number">${totalUsers}</div>
@@ -47,11 +47,11 @@
 
     <!-- Today's Bookings -->
     <div class="card">
-        <div class="card-title">📋 Today's Booking List</div>
+        <div class="card-title">📋 Tomorrow's Booking List</div>
         <c:choose>
             <c:when test="${empty todayBookings}">
                 <p style="color:#999; text-align:center; padding:30px;">
-                    No bookings for today.
+                    No bookings for Tomorrow.
                 </p>
             </c:when>
             <c:otherwise>
