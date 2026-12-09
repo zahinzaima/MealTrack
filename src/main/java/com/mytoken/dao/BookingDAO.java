@@ -1,5 +1,4 @@
 package com.mytoken.dao;
-
 import java.sql.Connection;
 import java.sql.Date;
 import java.sql.PreparedStatement;
@@ -8,6 +7,7 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import com.mytoken.model.Booking;
 import com.mytoken.util.DBConnection;
@@ -178,5 +178,77 @@ public class BookingDAO {
         booking.setTotalPrice(rs.getDouble("total_price"));
         booking.setStatus(rs.getString("status"));
         return booking;
+    }
+
+
+    // Report: Monthly bookings per user
+    public List<Map<String, Object>> getMonthlyBookingsByUser(int month, int year) {
+        List<Map<String, Object>> result = new ArrayList<>();
+        String sql = "SELECT u.name, COUNT(b.booking_id) as total_bookings, " +
+                    "SUM(b.total_price) as total_amount " +
+                    "FROM bookings b JOIN users u ON b.user_id = u.user_id " +
+                    "WHERE MONTH(b.booking_date) = ? AND YEAR(b.booking_date) = ? " +
+                    "AND b.status != 'CANCELLED' " +
+                    "GROUP BY u.user_id, u.name ORDER BY total_amount DESC";
+        try (Connection conn = DBConnection.getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, month);
+            ps.setInt(2, year);
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                Map<String, Object> row = new java.util.LinkedHashMap<>();
+                row.put("name", rs.getString("name"));
+                row.put("bookings", rs.getInt("total_bookings"));
+                row.put("amount", rs.getDouble("total_amount"));
+                result.add(row);
+            }
+        } catch (SQLException e) { e.printStackTrace(); }
+        return result;
+    }
+
+    // Report: Category breakdown
+    public List<Map<String, Object>> getCategoryBreakdown(int month, int year) {
+        List<Map<String, Object>> result = new ArrayList<>();
+        String sql = "SELECT t.category, COUNT(b.booking_id) as total, SUM(b.total_price) as amount " +
+                    "FROM bookings b JOIN tokens t ON b.token_id = t.token_id " +
+                    "WHERE MONTH(b.booking_date) = ? AND YEAR(b.booking_date) = ? " +
+                    "AND b.status != 'CANCELLED' GROUP BY t.category";
+        try (Connection conn = DBConnection.getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, month);
+            ps.setInt(2, year);
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                Map<String, Object> row = new java.util.LinkedHashMap<>();
+                row.put("category", rs.getString("category"));
+                row.put("total", rs.getInt("total"));
+                row.put("amount", rs.getDouble("amount"));
+                result.add(row);
+            }
+        } catch (SQLException e) { e.printStackTrace(); }
+        return result;
+    }
+
+    // Report: Summary stats
+    public Map<String, Object> getMonthlySummary(int month, int year) {
+        Map<String, Object> summary = new java.util.LinkedHashMap<>();
+        String sql = "SELECT COUNT(b.booking_id) as total_bookings, " +
+                    "SUM(b.total_price) as total_revenue, " +
+                    "COUNT(DISTINCT b.user_id) as active_users " +
+                    "FROM bookings b " +
+                    "WHERE MONTH(b.booking_date) = ? AND YEAR(b.booking_date) = ? " +
+                    "AND b.status != 'CANCELLED'";
+        try (Connection conn = DBConnection.getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, month);
+            ps.setInt(2, year);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                summary.put("totalBookings", rs.getInt("total_bookings"));
+                summary.put("totalRevenue", rs.getDouble("total_revenue"));
+                summary.put("activeUsers", rs.getInt("active_users"));
+            }
+        } catch (SQLException e) { e.printStackTrace(); }
+        return summary;
     }
 }

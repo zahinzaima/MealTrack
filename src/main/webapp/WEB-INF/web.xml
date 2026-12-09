@@ -105,4 +105,22 @@
         <url-pattern>/employee/monthly-due</url-pattern>
     </servlet-mapping>
 
+    <!-- Admin - Report -->
+    <servlet>
+        <servlet-name>AdminReportServlet</servlet-name>
+        <servlet-class>com.mytoken.controller.AdminReportServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>AdminReportServlet</servlet-name>
+        <url-pattern>/admin/report</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>TokenListServlet</servlet-name>
+        <servlet-class>com.mytoken.controller.TokenListServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>TokenListServlet</servlet-name>
+        <url-pattern>/employee/tokens</url-pattern>
+    </servlet-mapping>
 </web-app>

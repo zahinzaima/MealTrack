@@ -9,12 +9,11 @@ import java.util.List;
 import com.mytoken.dao.TokenDAO;
 import com.mytoken.model.Token;
 
-import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-@WebServlet("/employee/tokens")
+
 public class TokenListServlet extends HttpServlet {
     private TokenDAO tokenDAO = new TokenDAO();
 

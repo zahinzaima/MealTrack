@@ -12,6 +12,7 @@ com\mytoken\dao\UserDAO.class
 com\mytoken\controller\CanteenServlet.class
 com\mytoken\controller\BookingServlet.class
 com\mytoken\controller\AdminDashboardServlet.class
+com\mytoken\controller\AdminReportServlet.class
 com\mytoken\dao\BookingDAO.class
 com\mytoken\controller\LoginServlet.class
 com\mytoken\model\MonthlyDue.class
