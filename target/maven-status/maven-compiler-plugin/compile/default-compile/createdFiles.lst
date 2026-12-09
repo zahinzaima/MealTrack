@@ -16,4 +16,5 @@ com\mytoken\dao\BookingDAO.class
 com\mytoken\controller\LoginServlet.class
 com\mytoken\model\MonthlyDue.class
 com\mytoken\controller\MonthlyDueServlet.class
+com\mytoken\controller\TokenListServlet.class
 com\mytoken\controller\UserServlet.class

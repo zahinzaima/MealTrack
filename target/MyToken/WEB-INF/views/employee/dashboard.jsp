@@ -421,16 +421,41 @@ function showSidebarBookings(date, dateStr) {
 }
 
 function openBuyModal(date) {
-    document.getElementById('modalBookingDate').value = formatDate(date);
+    let dateStr = formatDate(date);
+    selectedDate = dateStr;
     document.getElementById('modalTitle').textContent = 'Buy Token - ' + formatDisplayDate(date);
-    currentQty = 1;
-    currentTokenIdx = 0;
-    updateTokenDisplay();
-    document.getElementById('buyModal').classList.add('active');
+    document.getElementById('modalBookingDate').value = dateStr;
+    document.getElementById('buyModal').style.display = 'flex';
+    document.getElementById('tokenDisplay').textContent = 'Loading...';
+
+    fetch('${pageContext.request.contextPath}/employee/tokens?date=' + dateStr)
+        .then(res => res.json())
+        .then(tokens => {
+            if (tokens.length === 0) {
+                document.getElementById('tokenDisplay').textContent = 'No tokens available';
+                document.getElementById('modalTokenId').value = '';
+                document.getElementById('priceDisplay').textContent = '';
+            } else {
+                // availableTokens array replace করো
+                availableTokens.length = 0;
+                tokens.forEach(t => availableTokens.push({
+                    id: t.tokenId,
+                    name: t.tokenName,
+                    canteen: t.canteenName,
+                    price: t.price
+                }));
+                currentTokenIdx = 0;
+                currentQty = 1;
+                updateTokenDisplay();
+            }
+        })
+        .catch(() => {
+            document.getElementById('tokenDisplay').textContent = 'Error loading tokens';
+        });
 }
 
 function closeBuyModal() {
-    document.getElementById('buyModal').classList.remove('active');
+    document.getElementById('buyModal').style.display = 'none';
 }
 
 function updateTokenDisplay() {
