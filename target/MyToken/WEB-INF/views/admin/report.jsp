@@ -71,9 +71,9 @@
     <div style="display:flex; align-items:center; gap:25px;">
         <span style="font-size:18px; font-weight:700; color:#e91e8c;">🍽 MyToken</span>
         <a href="${pageContext.request.contextPath}/admin/dashboard" style="color:#555; text-decoration:none; font-size:14px;">📊 Dashboard</a>
-        <a href="${pageContext.request.contextPath}/admin/canteens" style="color:#555; text-decoration:none; font-size:14px;">🏪 Canteens</a>
-        <a href="${pageContext.request.contextPath}/admin/tokens" style="color:#555; text-decoration:none; font-size:14px;">🎫 Tokens</a>
-        <a href="${pageContext.request.contextPath}/admin/users" style="color:#555; text-decoration:none; font-size:14px;">👥 Users</a>
+        <a href="${pageContext.request.contextPath}/admin/canteen" style="color:#555; text-decoration:none; font-size:14px;">🏪 Canteens</a>
+        <a href="${pageContext.request.contextPath}/admin/token" style="color:#555; text-decoration:none; font-size:14px;">🎫 Tokens</a>
+        <a href="${pageContext.request.contextPath}/admin/user" style="color:#555; text-decoration:none; font-size:14px;">👥 Users</a>
         <a href="${pageContext.request.contextPath}/admin/report" style="color:#e91e8c; text-decoration:none; font-size:14px; font-weight:600;">📈 Report</a>
     </div>
     <div class="topbar-right">
