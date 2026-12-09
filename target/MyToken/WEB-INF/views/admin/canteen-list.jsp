@@ -2,10 +2,20 @@
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <c:set var="pageTitle" value="Canteen Manager" />
 <%@ include file="../header.jsp" %>
-<%@ include file="../admin-sidebar.jsp" %>
-
-<div class="topbar">
-    <h3>Canteen Manager</h3>
+<div class="topbar" style="margin-left:0;">
+    <div style="display:flex; align-items:center; gap:25px;">
+        <span style="font-size:18px; font-weight:700; color:#e91e8c;">🍽 MyToken</span>
+        <a href="${pageContext.request.contextPath}/admin/dashboard"
+           style="color:#555; text-decoration:none; font-size:14px;">🏠 Dashboard</a>
+        <a href="${pageContext.request.contextPath}/admin/canteen"
+           style="color:#e91e8c; text-decoration:none; font-size:14px; font-weight:600;">🏪 Canteen</a>
+        <a href="${pageContext.request.contextPath}/admin/token"
+           style="color:#555; text-decoration:none; font-size:14px;">🎫 Token</a>
+        <a href="${pageContext.request.contextPath}/admin/user"
+           style="color:#555; text-decoration:none; font-size:14px;">👥 Users</a>
+        <a href="${pageContext.request.contextPath}/admin/report"
+           style="color:#555; text-decoration:none; font-size:14px;">📊 Report</a>
+    </div>
     <div class="topbar-right">
         <div class="user-info">
             <span class="user-name">${sessionScope.userName}</span>
@@ -15,7 +25,7 @@
     </div>
 </div>
 
-<div class="main-content">
+<div class="main-content" style="margin-left:0;">
 
     <div class="page-header">
         <h2>Canteen List</h2>

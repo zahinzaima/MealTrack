@@ -4,25 +4,16 @@
 <c:set var="pageTitle" value="Monthly Due" />
 <%@ include file="../header.jsp" %>
 
-<!-- Employee Sidebar -->
-<div class="sidebar">
-    <div class="sidebar-logo">
-        <h2>🍽 MyToken</h2>
-        <p>Employee Panel</p>
-    </div>
-    <div class="nav-section">
-        <div class="nav-label">Main Menu</div>
-        <a href="${pageContext.request.contextPath}/employee/dashboard" class="nav-item">
-            <span class="icon">🏠</span> Home
-        </a>
-        <a href="${pageContext.request.contextPath}/employee/monthly-due" class="nav-item active">
-            <span class="icon">💰</span> Monthly Due
-        </a>
-    </div>
-</div>
 
-<div class="topbar">
-    <h3>Monthly Due Statement</h3>
+
+<div class="topbar" style="margin-left:0;">
+    <div style="display:flex; align-items:center; gap:25px;">
+        <span style="font-size:18px; font-weight:700; color:#e91e8c;">🍽 MyToken</span>
+        <a href="${pageContext.request.contextPath}/employee/dashboard"
+           style="color:#555; text-decoration:none; font-size:14px;">🏠 Home</a>
+        <a href="${pageContext.request.contextPath}/employee/monthly-due"
+           style="color:#e91e8c; text-decoration:none; font-size:14px; font-weight:600;">💰 Monthly Due</a>
+    </div>
     <div class="topbar-right">
         <div class="user-info">
             <span class="user-name">${sessionScope.userName}</span>
@@ -32,7 +23,7 @@
     </div>
 </div>
 
-<div class="main-content">
+<div class="main-content" style="margin-left:0;">
 
     <!-- Month Filter -->
     <div class="card" style="margin-bottom:20px;">

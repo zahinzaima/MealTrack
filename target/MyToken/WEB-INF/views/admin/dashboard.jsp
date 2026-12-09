@@ -3,10 +3,21 @@
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <c:set var="pageTitle" value="Dashboard" />
 <%@ include file="../header.jsp" %>
-<%@ include file="../admin-sidebar.jsp" %>
 
-<div class="topbar">
-    <h3>Dashboard</h3>
+<div class="topbar" style="margin-left:0;">
+    <div style="display:flex; align-items:center; gap:25px;">
+        <span style="font-size:18px; font-weight:700; color:#e91e8c;">🍽 MyToken</span>
+        <a href="${pageContext.request.contextPath}/admin/dashboard"
+           style="color:#e91e8c; text-decoration:none; font-size:14px; font-weight:600;">🏠 Dashboard</a>
+        <a href="${pageContext.request.contextPath}/admin/canteen"
+           style="color:#555; text-decoration:none; font-size:14px;">🏪 Canteen</a>
+        <a href="${pageContext.request.contextPath}/admin/token"
+           style="color:#555; text-decoration:none; font-size:14px;">🎫 Token</a>
+        <a href="${pageContext.request.contextPath}/admin/user"
+           style="color:#555; text-decoration:none; font-size:14px;">👥 Users</a>
+        <a href="${pageContext.request.contextPath}/admin/report"
+           style="color:#555; text-decoration:none; font-size:14px;">📊 Report</a>
+    </div>
     <div class="topbar-right">
         <div class="user-info">
             <span class="user-name">${sessionScope.userName}</span>
@@ -16,7 +27,7 @@
     </div>
 </div>
 
-<div class="main-content">
+<div class="main-content" style="margin-left:0;">
 
     <c:if test="${param.success != null}">
         <div class="alert alert-success">${param.success}</div>

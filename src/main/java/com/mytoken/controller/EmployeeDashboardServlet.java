@@ -1,20 +1,21 @@
 package com.mytoken.controller;
 
+import java.io.IOException;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.List;
+
 import com.mytoken.dao.BookingDAO;
 import com.mytoken.dao.TokenDAO;
 import com.mytoken.model.Booking;
 import com.mytoken.model.Token;
 import com.mytoken.model.User;
+
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-
-import java.io.IOException;
-import java.util.Calendar;
-import java.util.Date;
-import java.util.List;
 
 public class EmployeeDashboardServlet extends HttpServlet {
 
@@ -49,7 +50,7 @@ public class EmployeeDashboardServlet extends HttpServlet {
 
         request.setAttribute("myBookings", myBookings);
         request.setAttribute("monthlyTotal", monthlyTotal);
-        request.setAttribute("availableTokens", availableTokens);
+        request.setAttribute("tokenList", availableTokens);
         request.setAttribute("currentMonth", month);
         request.setAttribute("currentYear", year);
 
